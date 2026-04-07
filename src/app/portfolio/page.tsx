@@ -4,42 +4,44 @@ import Link from "next/link";
 import { useState } from "react";
 import { MapPin, ArrowRight } from "lucide-react";
 
+const GC_CDN = "https://www.glasscorporation.com/wp-content/uploads/2024/07";
+
 const projects = [
   {
-    title: "Oceanfront Retail Center",
+    title: "Hampton Roads Commercial Center",
     type: "Storefronts",
     location: "Virginia Beach, VA",
-    size: "14,000 sq ft storefront",
-    year: "2023",
-    desc: "Six-bay retail center with thermally broken aluminum storefront systems. Coordinated with structural steel schedule for opening-day delivery.",
-    className: "grad-storefront",
+    size: "Retail storefront",
+    year: "2024",
+    desc: "Full-width storefront glass system for a single-story commercial build-out. Wide display windows and glass entry door with canopy overhangs.",
+    img: `${GC_CDN}/hampton-roads-commercial-glass_02.jpg`,
   },
   {
-    title: "Harbor View Office Tower",
+    title: "Norfolk Office Tower",
     type: "Curtain Walls",
     location: "Norfolk, VA",
-    size: "22-story facade",
-    year: "2022",
-    desc: "Full stick-built curtain wall envelope on a 22-story mixed-use tower. Design-assist engagement, BIM coordination, structural silicone glazing.",
-    className: "grad-curtainwall",
+    size: "3-story facade",
+    year: "2024",
+    desc: "Extensive curtain wall glazing covering nearly the entire facade of a 3-story red brick office building. Dark reflective glass in grid-pattern aluminum framing across all floors.",
+    img: `${GC_CDN}/hampton-roads-commercial-glass_04.jpg`,
   },
   {
-    title: "Medical Arts Building",
-    type: "Glass Walls",
-    location: "Chesapeake, VA",
-    size: "8,200 sq ft fit-out",
+    title: "Hampton Roads Office Building",
+    type: "Curtain Walls",
+    location: "Hampton Roads, VA",
+    size: "Full envelope",
+    year: "2024",
+    desc: "Blue-tinted reflective curtain wall glazing across all floors of a 3-story commercial office building. Aluminum-framed storefront at ground level.",
+    img: `${GC_CDN}/hampton-roads-commercial-glass_01.jpg`,
+  },
+  {
+    title: "Coastal Storage Facility",
+    type: "Curtain Walls",
+    location: "Hampton Roads, VA",
+    size: "Corner curtain wall",
     year: "2023",
-    desc: "Interior glass wall partitions and herculite door systems for a multi-tenant medical office building. Full-height glass with integrated hardware.",
-    className: "grad-glasswalls",
-  },
-  {
-    title: "Downtown Mixed-Use",
-    type: "Storefronts",
-    location: "Richmond, VA",
-    size: "6 retail bays",
-    year: "2022",
-    desc: "Ground-floor retail storefronts across six tenant bays in a new mixed-use development. Coordinated with base building curtain wall by others.",
-    className: "grad-storefront",
+    desc: "Dark-tinted curtain wall glass spanning the upper floors of a corner commercial facility. Storefront glass at ground level with brick and stucco upper sections.",
+    img: `${GC_CDN}/hampton-roads-commercial-glass_03.jpg`,
   },
   {
     title: "Performing Arts Center",
@@ -128,13 +130,15 @@ export default function Portfolio() {
         style={{
           paddingTop: 140,
           paddingBottom: 80,
-          background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(56,189,248,0.07), transparent), var(--bg)",
+          backgroundImage: `url(${GC_CDN}/hampton-roads-commercial-glass_01.jpg)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center 40%",
           borderBottom: "1px solid var(--border-2)",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        <div className="grid-pattern" style={{ position: "absolute", inset: 0, opacity: 0.6 }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(105deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.75) 60%, rgba(11,11,11,0.5) 100%)" }} />
         <div className="container" style={{ position: "relative" }}>
           <p style={{ fontSize: "0.75rem", letterSpacing: "0.12em", color: "var(--accent)", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
             Our Work
@@ -197,51 +201,46 @@ export default function Portfolio() {
             {filtered.map((p) => (
               <div
                 key={p.title}
+                className="hover-card"
                 style={{
                   borderRadius: 12,
                   overflow: "hidden",
                   border: "1px solid var(--border-2)",
-                  transition: "border-color 0.3s, transform 0.3s",
                   background: "var(--surface)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(56,189,248,0.3)";
-                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border-2)";
-                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
                 }}
               >
                 {/* Visual */}
                 <div
-                  className={p.className}
+                  className={"img" in p && p.img ? undefined : ("className" in p ? (p as {className?: string}).className : undefined)}
                   style={{
-                    height: 180,
+                    height: 220,
                     position: "relative",
                     display: "flex",
                     alignItems: "flex-end",
                     padding: "16px 20px",
+                    backgroundImage: "img" in p && p.img ? `url(${p.img})` : undefined,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                   }}
                 >
                   <div
                     style={{
                       position: "absolute",
                       inset: 0,
-                      backgroundImage:
-                        "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-                      backgroundSize: "32px 32px",
+                      background: "img" in p && p.img
+                        ? "linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.6) 100%)"
+                        : "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
                     }}
                   />
                   <div style={{ position: "relative", display: "flex", gap: 6 }}>
                     <span
                       style={{
                         padding: "3px 9px",
-                        background: "rgba(56,189,248,0.15)",
-                        border: "1px solid rgba(56,189,248,0.3)",
+                        background: "rgba(0,0,0,0.55)",
+                        border: "1px solid rgba(255,255,255,0.2)",
                         borderRadius: 4,
                         fontSize: "0.68rem",
-                        color: "var(--accent)",
+                        color: "#fff",
                         fontWeight: 600,
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",

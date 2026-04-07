@@ -62,13 +62,15 @@ const industries = [
   "Mixed-Use",
 ];
 
+const GC_CDN = "https://www.glasscorporation.com/wp-content/uploads/2024/07";
+
 const projects = [
-  { title: "Oceanfront Retail Center", type: "Storefronts", location: "Virginia Beach, VA", size: "14,000 sq ft", className: "grad-storefront" },
-  { title: "Harbor View Office Tower", type: "Curtain Walls", location: "Norfolk, VA", size: "22 stories", className: "grad-curtainwall" },
-  { title: "Medical Arts Building", type: "Glass Walls", location: "Chesapeake, VA", size: "8,200 sq ft", className: "grad-glasswalls" },
-  { title: "Downtown Mixed-Use", type: "Storefronts", location: "Richmond, VA", size: "6 retail bays", className: "grad-storefront" },
-  { title: "Performing Arts Center", type: "Curtain Walls", location: "Raleigh, NC", size: "Facade system", className: "grad-curtainwall" },
-  { title: "Athletic Training Facility", type: "Wall Mirrors", location: "Hampton Roads, VA", size: "4,500 sq ft", className: "grad-mirrors" },
+  { title: "Hampton Roads Commercial Center", type: "Storefronts",    location: "Virginia Beach, VA", size: "Retail storefront",    img: `${GC_CDN}/hampton-roads-commercial-glass_02.jpg` },
+  { title: "Norfolk Office Tower",            type: "Curtain Walls",  location: "Norfolk, VA",         size: "3-story facade",       img: `${GC_CDN}/hampton-roads-commercial-glass_04.jpg` },
+  { title: "Hampton Roads Office Building",   type: "Curtain Walls",  location: "Hampton Roads, VA",   size: "Full envelope",        img: `${GC_CDN}/hampton-roads-commercial-glass_01.jpg` },
+  { title: "Coastal Storage Facility",        type: "Curtain Walls",  location: "Hampton Roads, VA",   size: "Corner curtain wall",  img: `${GC_CDN}/hampton-roads-commercial-glass_03.jpg` },
+  { title: "Performing Arts Center",          type: "Curtain Walls",  location: "Raleigh, NC",         size: "Facade system",        img: null, className: "grad-curtainwall" },
+  { title: "Athletic Training Facility",      type: "Wall Mirrors",   location: "Hampton Roads, VA",   size: "4,500 sq ft",          img: null, className: "grad-mirrors" },
 ];
 
 const whyPoints = [
@@ -102,56 +104,28 @@ export default function Home() {
           position: "relative",
           overflow: "hidden",
           paddingTop: 100,
+          backgroundImage: `url(${GC_CDN}/hampton-roads-commercial-glass_04.jpg)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center 30%",
+          backgroundRepeat: "no-repeat",
         }}
       >
-        {/* Background layers */}
-        <div
-          className="grid-pattern"
-          style={{ position: "absolute", inset: 0, zIndex: 0 }}
-        />
+        {/* Dark overlays */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(ellipse 70% 60% at 60% 40%, rgba(56,189,248,0.08) 0%, transparent 65%),radial-gradient(ellipse 50% 50% at 20% 80%, rgba(14,165,233,0.05) 0%, transparent 60%),linear-gradient(180deg, rgba(7,9,26,0.3) 0%, var(--bg) 100%)",
+              "linear-gradient(105deg, rgba(11,11,11,0.88) 0%, rgba(11,11,11,0.70) 50%, rgba(11,11,11,0.40) 100%)",
             zIndex: 1,
           }}
         />
-
-        {/* Floating glass panels — decorative */}
         <div
-          className="animate-drift"
           style={{
             position: "absolute",
-            right: "5%",
-            top: "15%",
-            width: "clamp(240px, 35vw, 480px)",
-            height: "clamp(300px, 50vh, 560px)",
-            background:
-              "linear-gradient(135deg, rgba(56,189,248,0.04) 0%, rgba(14,165,233,0.02) 50%, transparent 100%)",
-            border: "1px solid rgba(56,189,248,0.1)",
-            borderRadius: 16,
-            backdropFilter: "blur(2px)",
+            inset: 0,
+            background: "linear-gradient(180deg, transparent 60%, var(--bg) 100%)",
             zIndex: 1,
-            transform: "rotate(-4deg)",
-          }}
-        />
-        <div
-          className="animate-drift"
-          style={{
-            position: "absolute",
-            right: "12%",
-            top: "25%",
-            width: "clamp(160px, 22vw, 320px)",
-            height: "clamp(200px, 35vh, 400px)",
-            background:
-              "linear-gradient(135deg, rgba(56,189,248,0.06) 0%, rgba(14,165,233,0.03) 100%)",
-            border: "1px solid rgba(56,189,248,0.15)",
-            borderRadius: 12,
-            zIndex: 2,
-            animationDelay: "-3s",
-            transform: "rotate(2deg)",
           }}
         />
 
@@ -597,34 +571,37 @@ export default function Home() {
                 >
                   {/* Project visual */}
                   <div
-                    className={p.className}
+                    className={p.img ? undefined : p.className}
                     style={{
                       height: 200,
                       position: "relative",
                       display: "flex",
                       alignItems: "flex-end",
                       padding: "20px 24px",
+                      backgroundImage: p.img ? `url(${p.img})` : undefined,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
                     }}
                   >
-                    {/* Glass grid overlay */}
+                    {/* Gradient scrim so badge is readable over photos */}
                     <div
                       style={{
                         position: "absolute",
                         inset: 0,
-                        backgroundImage:
-                          "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-                        backgroundSize: "40px 40px",
+                        background: p.img
+                          ? "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.55) 100%)"
+                          : "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
                       }}
                     />
                     <span
                       style={{
                         position: "relative",
                         padding: "4px 10px",
-                        background: "rgba(56,189,248,0.15)",
-                        border: "1px solid rgba(56,189,248,0.3)",
+                        background: "rgba(0,0,0,0.55)",
+                        border: "1px solid rgba(255,255,255,0.2)",
                         borderRadius: 4,
                         fontSize: "0.72rem",
-                        color: "var(--accent)",
+                        color: "#fff",
                         fontWeight: 600,
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",

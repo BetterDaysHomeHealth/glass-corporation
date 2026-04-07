@@ -2,20 +2,20 @@
 
 /* ── Variables ──────────────────────────────────────────────── */
 :root {
-  --bg:         #07091A;
-  --surface:    #0D1220;
-  --surface-2:  #121929;
-  --surface-3:  #1A2540;
-  --accent:     #38BDF8;
-  --accent-dim: rgba(56, 189, 248, 0.12);
-  --accent-glow:rgba(56, 189, 248, 0.25);
-  --gold:       #F59E0B;
-  --gold-dim:   rgba(245, 158, 11, 0.15);
-  --text:       #E2E8F0;
-  --muted:      #64748B;
-  --muted-2:    #94A3B8;
-  --border:     rgba(56, 189, 248, 0.1);
-  --border-2:   rgba(255, 255, 255, 0.06);
+  --bg:         #0B0B0B;
+  --surface:    #141414;
+  --surface-2:  #1C1C1C;
+  --surface-3:  #262626;
+  --accent:     #4A8FBF;
+  --accent-dim: rgba(74, 143, 191, 0.12);
+  --accent-glow:rgba(74, 143, 191, 0.25);
+  --gold:       #C89628;
+  --gold-dim:   rgba(200, 150, 40, 0.15);
+  --text:       #EDEBE8;
+  --muted:      #666260;
+  --muted-2:    #9E9B98;
+  --border:     rgba(74, 143, 191, 0.1);
+  --border-2:   rgba(255, 255, 255, 0.07);
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -113,8 +113,8 @@ img { max-width: 100%; display: block; }
 /* ── Hero grid pattern ──────────────────────────────────────── */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
